@@ -7,13 +7,9 @@ from fastapi.responses import HTMLResponse, Response
 
 from docpulse.adapters.documents import read_document
 from docpulse.adapters.gemini import GeminiGenerator
-from docpulse.adapters.ollama import OllamaGenerator
 from docpulse.settings import (
-    AI_PROVIDER,
-    gemini_api_key,
+    GEMINI_API_KEY,
     GEMINI_MODEL,
-    OLLAMA_MODEL,
-    OLLAMA_URL,
 )
 from docpulse.summarizer import summarize_document
 
@@ -22,16 +18,12 @@ app = FastAPI(title="DocPulse", docs_url=None, redoc_url=None)
 
 
 def make_generator():
-    if AI_PROVIDER == "gemini":
-        if not gemini_api_key:
-            raise HTTPException(
-                status_code=503,
-                detail="Add gemini_api_key in Vercel Project Settings → Environment Variables, then redeploy.",
-            )
-        return GeminiGenerator(gemini_api_key, GEMINI_MODEL)
-    if AI_PROVIDER == "ollama":
-        return OllamaGenerator(OLLAMA_URL, OLLAMA_MODEL)
-    raise HTTPException(status_code=500, detail="AI_PROVIDER must be 'gemini' or 'ollama'.")
+    if not GEMINI_API_KEY:
+        raise HTTPException(
+            status_code=503,
+            detail="Add gemini_api_key in Vercel Project Settings → Environment Variables, then redeploy.",
+        )
+    return GeminiGenerator(GEMINI_API_KEY, GEMINI_MODEL)
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -68,7 +60,7 @@ async def summarize(text: str = Form(default=""), file: UploadFile | None = File
         return {
             "summary": summary,
             "words": len(source.split()),
-            "model": GEMINI_MODEL if AI_PROVIDER == "gemini" else OLLAMA_MODEL,
+            "model": GEMINI_MODEL,
         }
     except HTTPException:
         raise
