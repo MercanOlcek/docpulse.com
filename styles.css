@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+.stApp { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+.block-container { max-width: 1120px; padding-top: 3rem; padding-bottom: 2rem; }
+.brand { display:flex; align-items:center; gap:16px; margin-bottom:2.5rem; }
+.brand-mark { display:grid; place-items:center; width:48px; height:48px; border:1px solid var(--line); border-radius:14px; color:var(--green); font-size:24px; }
+.brand h1 { margin:0; color:var(--ink); font-size:24px; letter-spacing:-.04em; }
+.brand h1 span { color:var(--muted); font-weight:400; }
+.brand p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+.panel-title { padding:0 0 14px; border-bottom:1px solid var(--line); color:var(--muted); font:12px 'DM Mono',monospace; letter-spacing:.08em; text-transform:uppercase; }
+div[data-testid="stFileUploader"], div[data-testid="stTextArea"] { margin-top:14px; }
+div[data-testid="stFileUploader"] section, div[data-testid="stTextArea"] textarea { background:var(--input); border:1px solid var(--line); border-radius:12px; color:var(--ink); }
+div[data-testid="stFileUploader"] small, .stCaption { color:var(--muted); }
+div.stButton > button { min-height:46px; border:0; border-radius:10px; background:var(--green); color:#142018; font-weight:700; }
+div.stButton > button:hover { background:var(--button-hover); color:#fff; }
+.summary-hint { min-height:390px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:28px; border:1px dashed var(--line); border-radius:16px; color:var(--muted); }
+.summary-hint h2 { margin:16px 0 6px; color:var(--ink); font-size:19px; }
+.summary-hint p { max-width:300px; font-size:14px; line-height:1.6; }
+.hint-icon { color:var(--green); font-size:28px; }
+.footer-rule { display:flex; justify-content:space-between; border-top:1px solid var(--line); margin-top:36px; padding-top:14px; color:var(--muted); font:10px 'DM Mono',monospace; letter-spacing:.08em; }
