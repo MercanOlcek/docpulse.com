@@ -10,7 +10,7 @@ from docpulse.adapters.gemini import GeminiGenerator
 from docpulse.adapters.ollama import OllamaGenerator
 from docpulse.settings import (
     AI_PROVIDER,
-    GEMINI_API_KEY,
+    gemini_api_key,
     GEMINI_MODEL,
     OLLAMA_MODEL,
     OLLAMA_URL,
@@ -23,12 +23,12 @@ app = FastAPI(title="DocPulse", docs_url=None, redoc_url=None)
 
 def make_generator():
     if AI_PROVIDER == "gemini":
-        if not GEMINI_API_KEY:
+        if not gemini_api_key:
             raise HTTPException(
                 status_code=503,
                 detail="Add gemini_api_key in Vercel Project Settings → Environment Variables, then redeploy.",
             )
-        return GeminiGenerator(GEMINI_API_KEY, GEMINI_MODEL)
+        return GeminiGenerator(gemini_api_key, GEMINI_MODEL)
     if AI_PROVIDER == "ollama":
         return OllamaGenerator(OLLAMA_URL, OLLAMA_MODEL)
     raise HTTPException(status_code=500, detail="AI_PROVIDER must be 'gemini' or 'ollama'.")
