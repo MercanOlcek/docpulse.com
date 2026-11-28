@@ -16,8 +16,26 @@ class GeminiGenerator:
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {
                 "temperature": 0.1,
-                "maxOutputTokens": 900,
+                "maxOutputTokens": 1600,
                 "thinkingConfig": {"thinkingLevel": "low"},
+                "responseMimeType": "application/json",
+                "responseJsonSchema": {
+                    "type": "object",
+                    "properties": {
+                        "bullets": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "point": {"type": "string"},
+                                    "evidence": {"type": "string"},
+                                },
+                                "required": ["point", "evidence"],
+                            },
+                        },
+                    },
+                    "required": ["bullets"],
+                },
             },
         }).encode("utf-8")
         request = Request(
