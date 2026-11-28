@@ -1,4 +1,4 @@
-"""Document-summary use case, independent of Streamlit and AI providers."""
+"""Document-summary use case, independent of the web framework and AI providers."""
 
 from .ports import TextGenerator
 

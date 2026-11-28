@@ -1,26 +1,12 @@
-# DocPulse.com
+# DocPulse
 
-A Streamlit document summarizer. By default it sends extracted document text to Google's hosted Gemini API, so the model runs on Google's servers rather than on this PC. It uses Gemini Flash-Lite and makes one request per summary.
+A lightweight document summarizer. The browser UI is static HTML, and a FastAPI endpoint sends extracted text to Gemini Flash-Lite. The API key stays on the server.
 
-## Set up the hosted model
+## Deploy on Vercel
 
-1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/app/apikey).
-2. Open `.env` in the project folder and paste the key after `GEMINI_API_KEY=`. The app loads this file on startup. Alternatively, set the environment variable directly:
+Import this repository into Vercel with the project root set to the repository root. Vercel detects the FastAPI `app` exported from `app.py`; no custom build command is needed. Add `GEMINI_API_KEY` under Project Settings → Environment Variables, then redeploy. `.env` is only for local use and is ignored by Git.
 
-   ```bash
-   export GEMINI_API_KEY="your-key"
-   streamlit run app.py
-   ```
-
-   Or create `.streamlit/secrets.toml` with:
-
-   ```toml
-   GEMINI_API_KEY = "your-key"
-   ```
-
-   Keep that secrets file private. The app reads the key on the server and does not send it to the browser.
-
-The default model is `gemini-3.5-flash-lite`, chosen for fast, cost-efficient text tasks. Override it with `GEMINI_MODEL` if needed. Google lists free input and output for this model within its quotas; limits can change. Google's free-tier terms say submitted content may be used to improve its products, so avoid sending sensitive documents unless you're comfortable with those terms. See [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing).
+The default model is `gemini-3.5-flash-lite`. You can set `GEMINI_MODEL` or `AI_PROVIDER` as Vercel environment variables. The free tier has quotas and Google's free-tier data terms apply to submitted documents. Check [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing).
 
 ## Run locally
 
@@ -28,13 +14,17 @@ The default model is `gemini-3.5-flash-lite`, chosen for fast, cost-efficient te
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-streamlit run app.py
+uvicorn app:app --reload
 ```
 
-To use local Ollama instead, set `AI_PROVIDER=ollama`, install and start Ollama, and set `OLLAMA_MODEL` if you want a different model. For remote Gemini, use `AI_PROVIDER=gemini` (the default).
+Add your API key to `.env` in the project root:
 
-Documents are sent only to the configured AI provider. When the app is hosted, configure its environment variable or Streamlit secret on that host.
+```dotenv
+GEMINI_API_KEY=your-key
+```
+
+Then open http://127.0.0.1:8000. Ollama can be selected with `AI_PROVIDER=ollama`; set `OLLAMA_URL` and `OLLAMA_MODEL` for its endpoint and model.
 
 ## Project structure
 
-This is a small Ports & Adapters (hexagonal) layout. `docpulse/summarizer.py` is the application core and depends on the `TextGenerator` port in `docpulse/ports.py`. The Gemini and Ollama implementations live in `docpulse/adapters/`; document extraction is another adapter. `app.py` is the Streamlit driving adapter. The core does not import Streamlit or a provider SDK, so providers can be swapped without changing summary rules.
+This uses a small Ports & Adapters (hexagonal) layout. `docpulse/summarizer.py` is the application core and depends on `TextGenerator` in `docpulse/ports.py`. `docpulse/adapters/` contains Gemini, Ollama, and file-extraction adapters. `app.py` is the FastAPI web adapter; `index.html`, `styles.css`, and `app.js` are the browser interface.

@@ -3,9 +3,8 @@
 from io import BytesIO
 
 
-def read_document(upload) -> str:
-    name = upload.name.lower()
-    data = upload.getvalue()
+def read_document(filename: str, data: bytes) -> str:
+    name = filename.lower()
     if name.endswith((".txt", ".md", ".rst", ".csv", ".log")):
         return data.decode("utf-8", errors="replace")
     if name.endswith(".pdf"):

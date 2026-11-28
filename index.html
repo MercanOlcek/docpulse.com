@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#202623">
+    <title>DocPulse — Document summaries</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="DocPulse home">
+          <span class="brand-mark" aria-hidden="true">▤</span>
+          <span><strong>DocPulse</strong><small>Clear summaries. Keep the important bits.</small></span>
+        </a>
+        <span class="service-tag"><i></i> GEMINI FLASH-LITE</span>
+      </header>
+
+      <section class="workspace" aria-label="Document summarizer">
+        <div class="panel input-panel">
+          <div class="panel-heading"><span>01</span><h1>Your document</h1></div>
+          <form id="summary-form">
+            <label class="upload-box" for="document-file">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <span class="upload-copy"><strong id="file-label">Choose a document</strong><small>TXT, Markdown, PDF, Word, CSV or log file</small></span>
+              <span class="browse-button">Browse</span>
+            </label>
+            <input id="document-file" name="file" type="file" accept=".txt,.md,.rst,.csv,.log,.pdf,.docx">
+            <div class="or-line"><span>OR PASTE TEXT</span></div>
+            <label class="visually-hidden" for="document-text">Document text</label>
+            <textarea id="document-text" name="text" placeholder="Paste notes, a guide, or a few pages of documentation…"></textarea>
+            <p class="privacy-note">The document is sent to Gemini to create your summary.</p>
+            <button id="submit-button" type="submit"><span>Make summary</span><span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+
+        <section class="panel result-panel" aria-live="polite">
+          <div class="panel-heading"><span>02</span><h2>The short version</h2></div>
+          <div id="result" class="result-content">
+            <div class="empty-state"><span class="spark" aria-hidden="true">✳</span><h3>Your summary will appear here</h3><p>Upload a document or paste text, then choose <strong>Make summary</strong>.</p></div>
+          </div>
+          <p id="result-meta" class="result-meta" hidden></p>
+        </section>
+      </section>
+
+      <footer><span>DOCPULSE</span><span>FAST · PRIVATE KEY STAYS ON SERVER</span></footer>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

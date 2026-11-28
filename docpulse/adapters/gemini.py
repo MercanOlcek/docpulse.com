@@ -43,7 +43,7 @@ class GeminiGenerator:
             if "Name or service not known" in reason or "Temporary failure in name resolution" in reason:
                 raise RuntimeError(
                     "This computer could not resolve Google's API address. Check DNS or proxy settings "
-                    "on the computer running Streamlit; the document and prompt were not sent."
+                    "on the server running DocPulse; the document and prompt were not sent."
                 ) from exc
             raise RuntimeError(f"Could not connect to Google's API: {reason}") from exc
         except TimeoutError as exc:
