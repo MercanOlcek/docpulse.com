@@ -24,7 +24,10 @@ app = FastAPI(title="DocPulse", docs_url=None, redoc_url=None)
 def make_generator():
     if AI_PROVIDER == "gemini":
         if not GEMINI_API_KEY:
-            raise HTTPException(status_code=503, detail="The server has no GEMINI_API_KEY configured.")
+            raise HTTPException(
+                status_code=503,
+                detail="Add gemini_api_key in Vercel Project Settings → Environment Variables, then redeploy.",
+            )
         return GeminiGenerator(GEMINI_API_KEY, GEMINI_MODEL)
     if AI_PROVIDER == "ollama":
         return OllamaGenerator(OLLAMA_URL, OLLAMA_MODEL)

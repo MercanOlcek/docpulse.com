@@ -34,7 +34,7 @@ class GeminiGenerator:
             if exc.code == 429:
                 raise RuntimeError("Gemini's free request limit was reached. Wait a bit and try again.") from exc
             if exc.code in (401, 403):
-                raise RuntimeError("Gemini rejected the API key. Check GEMINI_API_KEY in .env.") from exc
+                raise RuntimeError("Gemini rejected the API key. Check gemini_api_key in .env.") from exc
             if exc.code == 404:
                 raise RuntimeError(f"Gemini model '{self.model}' was not found. Check GEMINI_MODEL.") from exc
             raise RuntimeError(f"Gemini returned HTTP {exc.code}: {detail[:240] or 'request failed'}") from exc

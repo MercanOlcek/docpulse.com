@@ -1,12 +1,15 @@
 const form = document.querySelector("#summary-form");
 const fileInput = document.querySelector("#document-file");
 const fileLabel = document.querySelector("#file-label");
+const browseButton = document.querySelector("#browse-button");
 const submitButton = document.querySelector("#submit-button");
 const result = document.querySelector("#result");
 const resultMeta = document.querySelector("#result-meta");
 
+browseButton.addEventListener("click", () => fileInput.click());
+
 fileInput.addEventListener("change", () => {
-  fileLabel.textContent = fileInput.files[0]?.name || "Choose a document";
+  fileLabel.textContent = fileInput.files[0]?.name || "No document selected";
 });
 
 form.addEventListener("submit", async (event) => {

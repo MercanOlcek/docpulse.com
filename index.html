@@ -21,11 +21,10 @@
         <div class="panel input-panel">
           <div class="panel-heading"><span>01</span><h1>Your document</h1></div>
           <form id="summary-form">
-            <label class="upload-box" for="document-file">
-              <span class="upload-icon" aria-hidden="true">↑</span>
-              <span class="upload-copy"><strong id="file-label">Choose a document</strong><small>TXT, Markdown, PDF, Word, CSV or log file</small></span>
-              <span class="browse-button">Browse</span>
-            </label>
+            <div class="file-control">
+              <span class="upload-copy"><strong id="file-label">No document selected</strong><small>TXT, Markdown, PDF, Word, CSV or log file</small></span>
+              <button id="browse-button" class="browse-button" type="button">Browse files</button>
+            </div>
             <input id="document-file" name="file" type="file" accept=".txt,.md,.rst,.csv,.log,.pdf,.docx">
             <div class="or-line"><span>OR PASTE TEXT</span></div>
             <label class="visually-hidden" for="document-text">Document text</label>

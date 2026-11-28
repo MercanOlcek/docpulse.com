@@ -17,13 +17,12 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',san
 .panel-heading{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .panel-heading>span{color:var(--muted)}
 .panel-heading h1,.panel-heading h2{margin:0;font-size:15px;font-weight:600}
-.upload-box{display:flex;align-items:center;gap:13px;margin-top:20px;padding:15px;border:1px dashed #59645c;border-radius:12px;cursor:pointer}
-.upload-box:hover{border-color:var(--green)}
-.upload-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#39433c;color:var(--green);font-size:21px}
+.file-control{display:flex;align-items:center;gap:14px;margin-top:20px;padding:13px 0;border-bottom:1px solid var(--line)}
 .upload-copy{display:grid;gap:4px;flex:1;min-width:0}
 .upload-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 .upload-copy small,.privacy-note{color:var(--muted);font-size:11px}
-.browse-button{padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:11px}
+.browse-button{width:auto;flex:none;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-size:11px}
+.browse-button:hover{border-color:var(--green);background:#333b35;color:var(--ink)}
 #document-file{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
 .or-line{display:flex;align-items:center;gap:12px;margin:21px 0 11px;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.07em}
 .or-line:after{height:1px;flex:1;background:var(--line);content:''}
