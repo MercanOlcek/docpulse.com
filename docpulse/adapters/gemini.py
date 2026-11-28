@@ -14,7 +14,11 @@ class GeminiGenerator:
     def generate(self, prompt: str) -> str:
         payload = json.dumps({
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.2, "maxOutputTokens": 600},
+            "generationConfig": {
+                "temperature": 0.1,
+                "maxOutputTokens": 900,
+                "thinkingConfig": {"thinkingLevel": "low"},
+            },
         }).encode("utf-8")
         request = Request(
             f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent",

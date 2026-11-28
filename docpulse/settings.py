@@ -24,4 +24,4 @@ def load_env_file() -> None:
 load_env_file()
 
 GEMINI_API_KEY = os.getenv("gemini_api_key", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()

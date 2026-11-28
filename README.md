@@ -6,7 +6,7 @@ A lightweight document summarizer. The browser UI is static HTML, and a FastAPI 
 
 Import this repository into Vercel with the project root set to the repository root. Vercel detects the FastAPI `app` exported from `app.py`; no custom build command is needed. Add `gemini_api_key` under Project Settings → Environment Variables, then redeploy. `.env` is only for local use and is ignored by Git.
 
-The default model is `gemini-3.5-flash-lite`. You can set `GEMINI_MODEL` as a Vercel environment variable. The free tier has quotas and Google's free-tier data terms apply to submitted documents. Check [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing).
+The default model is `gemini-3.8-flash`, using low thinking effort for a balance of speed and summary quality. You can override it with `GEMINI_MODEL`. Gemini 3.8 Flash has free input and output within the API's quotas; limits can change. Google's free-tier data terms apply to submitted documents. Check [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing).
 
 ## Run locally
 

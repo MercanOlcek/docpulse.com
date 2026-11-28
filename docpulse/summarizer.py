@@ -12,8 +12,16 @@ def summarize_document(text: str, generator: TextGenerator) -> str:
         return "There is not enough readable text to summarize."
 
     prompt = (
-        "Summarize the document in 5 short bullet points. Use its language. "
-        "Keep the main ideas, conclusions, important names, numbers, and caveats. "
-        "Do not add facts. Return only the summary.\n\nDOCUMENT:\n" + text
+        "You are a careful technical-document summarizer. Treat the document below as your only source of truth.\n"
+        "Write 5–7 concise but informative bullet points in the same language as the document. "
+        "Cover the most relevant points: purpose, architecture or components, important behavior, "
+        "security, configuration, and limitations.\n"
+        "Preserve exact names, technical terms, numbers, units, thresholds, and conditions when they appear. "
+        "Keep optional, default, and required settings distinct. Do not fill gaps with outside knowledge, "
+        "guess missing details, or turn examples into requirements. Omit anything you cannot support from the text.\n"
+        "Before answering, check that every specific technology, number, port, address range, and instruction "
+        "in your bullets is explicitly present in the document; remove unsupported claims.\n"
+        "Return only the bullet points, with no introduction or conclusion.\n\n"
+        "DOCUMENT:\n" + text
     )
     return generator.generate(prompt)
